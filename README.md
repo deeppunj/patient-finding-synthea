@@ -151,7 +151,7 @@ Full numbers: `reports/survival_results.csv` and `reports/survival_calibration.c
      Massachusetts
    ```
 4. `python run_all.py` (steps 1-5; `--skip-load` skips step 1)
-5. `pytest`
+5. `pytest` (the leakage tests need the database from steps 1-2; the survival tests run without it, and GitHub runs those on every push)
 6. `python open_mlflow.py` (MLflow runs) and `streamlit run dashboard/app.py` (dashboard)
 
 ## Limitations

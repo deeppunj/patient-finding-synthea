@@ -1,0 +1,14 @@
+# GitHub runs the survival tests on every push.
+# test_no_leakage.py needs the PostgreSQL database, so it only runs on my own computer.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas pytest
+      - run: pytest -q tests/test_survival.py
